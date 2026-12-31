@@ -29,6 +29,11 @@ jobs:
           # Ad-hoc signature: it only records the App Group so the sideloading tool keeps it.
           codesign --force --sign - --entitlements entitlements.plist "$app/PlugIns/DailyWidget.appex"
           codesign --force --sign - --entitlements entitlements.plist "$app"
+          for bundle in "$app" "$app/PlugIns/DailyWidget.appex"; do
+            codesign --verify --strict "$bundle"
+            /usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" -c "Print AppGroupID" "$bundle/Info.plist"
+            codesign -d --entitlements - "$bundle"
+          done
           mkdir Payload && cp -R "$app" Payload/ && zip -qry DAILY.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
@@ -53,6 +58,8 @@ jobs:
           xcrun simctl launch "$device" "$id"
           sleep 25
           xcrun simctl io "$device" screenshot launch.png
+          sips -Z 700 -s format jpeg -s formatOptions 60 launch.png --out small.jpg >/dev/null
+          echo "SHOT:$(base64 -i small.jpg | tr -d '\n')"
           xcrun simctl spawn "$device" launchctl list | grep "$id" # fails if the app crashed
       - uses: actions/upload-artifact@v4
         if: always()
