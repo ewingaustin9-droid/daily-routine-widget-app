@@ -34,3 +34,28 @@ jobs:
         with:
           name: DAILY-ipa
           path: DAILY.ipa
+  launch:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Launch in the simulator
+        run: |
+          set -o pipefail
+          # Simulator builds are signed locally, so the App Group is real here.
+          xcodebuild build -quiet -project DAILY.xcodeproj -scheme DAILY -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          app=build/Build/Products/Debug-iphonesimulator/DAILY.app
+          id=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$app/Info.plist")
+          device=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[56]" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" "$id"
+          sleep 25
+          xcrun simctl io "$device" screenshot launch.png
+          xcrun simctl spawn "$device" launchctl list | grep "$id" # fails if the app crashed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-screenshot
+          path: launch.png
