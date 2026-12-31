@@ -1,0 +1,408 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DA1100000000000000000001 /* DailyCore in Frameworks */ = {isa = PBXBuildFile; productRef = DA1100000000000000000002 /* DailyCore */; };
+		DA1100000000000000000003 /* DailyCore in Frameworks */ = {isa = PBXBuildFile; productRef = DA1100000000000000000004 /* DailyCore */; };
+		DA1100000000000000000005 /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DA1100000000000000000006 /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DA1100000000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA1100000000000000000008 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA1100000000000000000009;
+			remoteInfo = DailyWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DA110000000000000000000A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DA1100000000000000000005 /* DailyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		DA110000000000000000000B /* DAILY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DAILY.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA1100000000000000000006 /* DailyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA110000000000000000000C /* Daily.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Daily.xcconfig; sourceTree = "<group>"; };
+		DA110000000000000000000D /* Daily.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Daily.entitlements; sourceTree = "<group>"; };
+		DA110000000000000000000E /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		DA110000000000000000000F /* Widget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widget-Info.plist"; sourceTree = "<group>"; };
+		DA1100000000000000000010 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DA1100000000000000000011 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		DA1100000000000000000012 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DA1100000000000000000013 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DA1100000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA1100000000000000000001 /* DailyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA1100000000000000000015 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA1100000000000000000003 /* DailyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DA1100000000000000000016 = {
+			isa = PBXGroup;
+			children = (
+				DA1100000000000000000010,
+				DA1100000000000000000017,
+				DA1100000000000000000011,
+				DA1100000000000000000013,
+				DA1100000000000000000012,
+				DA1100000000000000000018,
+			);
+			sourceTree = "<group>";
+		};
+		DA1100000000000000000017 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				DA110000000000000000000C,
+				DA110000000000000000000D,
+				DA110000000000000000000E,
+				DA110000000000000000000F,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		DA1100000000000000000018 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DA110000000000000000000B,
+				DA1100000000000000000006,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DA110000000000000000001C /* DAILY */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA110000000000000000001D /* Build configuration list for PBXNativeTarget "DAILY" */;
+			buildPhases = (
+				DA1100000000000000000019,
+				DA1100000000000000000014,
+				DA110000000000000000001A,
+				DA110000000000000000000A,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA110000000000000000001B,
+			);
+			fileSystemSynchronizedGroups = (
+				DA1100000000000000000011,
+				DA1100000000000000000012,
+			);
+			name = DAILY;
+			packageProductDependencies = (
+				DA1100000000000000000002 /* DailyCore */,
+			);
+			productName = DAILY;
+			productReference = DA110000000000000000000B;
+			productType = "com.apple.product-type.application";
+		};
+		DA1100000000000000000009 /* DailyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA1100000000000000000020 /* Build configuration list for PBXNativeTarget "DailyWidget" */;
+			buildPhases = (
+				DA110000000000000000001E,
+				DA1100000000000000000015,
+				DA110000000000000000001F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA1100000000000000000013,
+				DA1100000000000000000012,
+			);
+			name = DailyWidget;
+			packageProductDependencies = (
+				DA1100000000000000000004 /* DailyCore */,
+			);
+			productName = DailyWidget;
+			productReference = DA1100000000000000000006;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DA1100000000000000000008 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = DA1100000000000000000021 /* Build configuration list for PBXProject "DAILY" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DA1100000000000000000016;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DA1100000000000000000022 /* XCLocalSwiftPackageReference "Packages/DailyCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DA1100000000000000000018 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DA110000000000000000001C /* DAILY */,
+				DA1100000000000000000009 /* DailyWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DA110000000000000000001A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA110000000000000000001F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DA1100000000000000000019 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA110000000000000000001E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DA110000000000000000001B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA1100000000000000000009 /* DailyWidget */;
+			targetProxy = DA1100000000000000000007 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DA1100000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA110000000000000000000C /* Daily.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/Daily.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DA1100000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA110000000000000000000C /* Daily.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/Daily.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DA1100000000000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DAILY;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+			};
+			name = Debug;
+		};
+		DA1100000000000000000026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DAILY;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+			};
+			name = Release;
+		};
+		DA1100000000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DAILY;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		DA1100000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DAILY;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DA1100000000000000000021 /* Build configuration list for PBXProject "DAILY" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA1100000000000000000023 /* Debug */,
+				DA1100000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA110000000000000000001D /* Build configuration list for PBXNativeTarget "DAILY" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA1100000000000000000025 /* Debug */,
+				DA1100000000000000000026 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA1100000000000000000020 /* Build configuration list for PBXNativeTarget "DailyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA1100000000000000000027 /* Debug */,
+				DA1100000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DA1100000000000000000022 /* XCLocalSwiftPackageReference "Packages/DailyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DailyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DA1100000000000000000002 /* DailyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DailyCore;
+		};
+		DA1100000000000000000004 /* DailyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DailyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DA1100000000000000000008 /* Project object */;
+}

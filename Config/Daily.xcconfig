@@ -1,0 +1,10 @@
+// The only file you need to edit before building.
+
+// Your 10-character Apple Developer Team ID (developer.apple.com > Account > Membership details).
+DEVELOPMENT_TEAM =
+
+// Something unique to you, in reverse-domain style. The app ID, widget ID and App Group derive from it.
+BUNDLE_PREFIX = com.example
+
+APP_BUNDLE_ID = $(BUNDLE_PREFIX).daily
+APP_GROUP_ID = group.$(BUNDLE_PREFIX).daily

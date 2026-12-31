@@ -1,0 +1,36 @@
+# Builds and tests on a real Mac with Xcode, for people without one.
+# The DAILY-ipa artifact is unsigned for distribution; a sideloading tool signs it with your Apple ID.
+name: Build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: swift test --package-path Packages/DailyCore
+      - name: Build app and widget
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build -project DAILY.xcodeproj -scheme DAILY -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log
+          grep -E "warning:|error:" build.log | sort -u || true
+      - name: Package
+        run: |
+          app=build/Build/Products/Release-iphoneos/DAILY.app
+          group=$(/usr/libexec/PlistBuddy -c "Print AppGroupID" "$app/Info.plist")
+          sed "s/\$(APP_GROUP_ID)/$group/" Config/Daily.entitlements > entitlements.plist
+          # Ad-hoc signature: it only records the App Group so the sideloading tool keeps it.
+          codesign --force --sign - --entitlements entitlements.plist "$app/PlugIns/DailyWidget.appex"
+          codesign --force --sign - --entitlements entitlements.plist "$app"
+          mkdir Payload && cp -R "$app" Payload/ && zip -qry DAILY.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DAILY-ipa
+          path: DAILY.ipa
